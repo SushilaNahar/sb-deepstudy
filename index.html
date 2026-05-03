@@ -5,71 +5,102 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Bhagavatam Bridge</title>
     <style>
-        :root {
-            --bg: #fdfaf5;
-            --text: #2c3e50;
-            --primary: #8e44ad;
-            --sambandha: #3498db;
-            --abhideya: #e67e22;
-            --prayojana: #f1c40f;
-        }
-        body { font-family: 'Segoe UI', serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.6; }
-        .header { text-align: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
-        .canto-tag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #7f8c8d; }
+        :root { --bg: #fdfaf5; --text: #2c3e50; --primary: #8e44ad; --s: #3498db; --a: #e67e22; --p: #f1c40f; }
+        body { font-family: 'Segoe UI', serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; padding-bottom: 80px; line-height: 1.6; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
         
-        .verse-box { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        .verse-text { font-style: italic; color: #555; margin-bottom: 15px; border-left: 3px solid var(--primary); padding-left: 15px; }
+        /* Layer Buttons */
+        .layer-btn { width: 100%; padding: 12px; margin: 5px 0; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; }
+        .drawer { display: none; background: #fff; border-left: 4px solid var(--primary); padding: 15px; margin: 10px 0; border-radius: 4px; font-size: 0.95rem; }
         
-        .layer-btn { width: 100%; padding: 12px; margin: 5px 0; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        .btn-s { background: var(--sambandha); }
-        .btn-a { background: var(--abhideya); }
-        .btn-p { background: var(--prayojana); }
-
-        .drawer { display: none; background: #fff; border: 2px solid #eee; padding: 15px; border-radius: 10px; margin-top: 10px; animation: slideIn 0.3s; }
-        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .sit-with-this { background: #f4f0fa; padding: 20px; border-radius: 15px; border: 1px dashed var(--primary); margin-top: 30px; }
+        /* Navigation */
+        .nav-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-between; padding: 15px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); box-sizing: border-box; }
+        .nav-btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        .nav-btn:disabled { background: #ccc; }
     </style>
 </head>
 <body>
 
-<div class="header">
-    <span class="canto-tag">Canto 1 • Chapter 1</span>
-    <h2>The Opening Prayer</h2>
+<div id="app">
+    <div class="header">
+        <div id="chapter-tag" style="font-size: 0.8rem; color: #7f8c8d;">CANTO 1</div>
+        <h2 id="section-title">Loading...</h2>
+    </div>
+
+    <div class="card">
+        <div id="verse-ref" style="font-style: italic; color: var(--primary); margin-bottom: 10px;"></div>
+        <p id="summary-content"></p>
+    </div>
+
+    <button class="layer-btn" style="background: var(--s);" onclick="toggleLayer('s')">🔵 Sambandha (The Connection)</button>
+    <div id="drawer-s" class="drawer"></div>
+
+    <button class="layer-btn" style="background: var(--a);" onclick="toggleLayer('a')">🟠 Abhideya (The Process)</button>
+    <div id="drawer-a" class="drawer"></div>
+
+    <button class="layer-btn" style="background: var(--p);" onclick="toggleLayer('p')">🟡 Prayojana (The Goal)</button>
+    <div id="drawer-p" class="drawer"></div>
 </div>
 
-<div class="verse-box">
-    <div class="verse-text">"Obeisances unto the Supreme Truth, the cause of all causes..." (Text 1)</div>
-    <p>The Bhagavatam does not simply begin—it bows down first. Before writing a single word, Vyasadeva offers his respects to Krishna. He establishes that Krishna is the source of everything and the only one untouched by the illusion of this world.</p>
-</div>
-
-<!-- Interaction Buttons -->
-<button class="layer-btn btn-s" onclick="toggleLayer('s')">🔵 Sambandha (The Connection)</button>
-<div id="layer-s" class="drawer">
-    <strong>The Connection:</strong> Krishna is the Absolute Reality. While we are caught in the "mirage" of this world, He is the source of the light that makes the world visible.
-</div>
-
-<button class="layer-btn btn-a" onclick="toggleLayer('a')">🟠 Abhideya (The Process)</button>
-<div id="layer-a" class="drawer">
-    <strong>The Practice:</strong> Mental Bowing. Before you read, take a moment to set aside your ego and listen with a humble, open heart.
-</div>
-
-<button class="layer-btn btn-p" onclick="toggleLayer('p')">🟡 Prayojana (The Goal)</button>
-<div id="layer-p" class="drawer">
-    <strong>The Fruit:</strong> Clarity. By focusing on the Source, the confusion and "bewilderment" of daily material life begin to fade away.
-</div>
-
-<div class="sit-with-this">
-    <strong>🪷 Sit With This</strong>
-    <p>Does the idea of a "cause behind all causes" make your life feel more stable today? Try to journal your thought here...</p>
-    <textarea style="width:100%; height:80px; border-radius:8px; border:1px solid #ddd; padding:10px; box-sizing:border-box;"></textarea>
+<div class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="changeSection(-1)">Back</button>
+    <span id="progress-text">1 / 1</span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSection(1)">Next</button>
 </div>
 
 <script>
-    function toggleLayer(id) {
-        var el = document.getElementById('layer-' + id);
-        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    // DATA: This is where you add your 16 chapters!
+    const studyData = [
+        {
+            title: "The Opening Prayer",
+            verse: "Text 1",
+            summary: "The Bhagavatam begins with Vyasadeva bowing to Krishna as the Absolute Truth, the source of all reality, untouched by illusion.",
+            sambandha: "Establishing Krishna as the 'Abhijñah' (fully cognizant) source. We are connected to Him, not the mirage.",
+            abhideya: "The practice of 'Namas' (mental bowing) to receive knowledge.",
+            prayojana: "Freedom from bewilderment (mental clarity)."
+        },
+        {
+            title: "What is the Bhagavatam?",
+            verse: "Texts 2-3",
+            summary: "This book rejects all cheating religions. It is the ripe fruit of the tree of Vedic knowledge, meant for those who are pure at heart.",
+            sambandha: "Linking pure intention with the ability to see the Truth.",
+            abhideya: "Submissive hearing (Shravanam) and removing selfish desires.",
+            prayojana: "The uprooting of the three miseries and experiencing spiritual sweetness."
+        }
+    ];
+
+    let currentIndex = 0;
+
+    function renderSection() {
+        const data = studyData[currentIndex];
+        document.getElementById('section-title').innerText = data.title;
+        document.getElementById('verse-ref').innerText = data.verse;
+        document.getElementById('summary-content').innerText = data.summary;
+        document.getElementById('drawer-s').innerText = data.sambandha;
+        document.getElementById('drawer-a').innerText = data.abhideya;
+        document.getElementById('drawer-p').innerText = data.prayojana;
+        
+        document.getElementById('progress-text').innerText = (currentIndex + 1) + " / " + studyData.length;
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        document.getElementById('nextBtn').disabled = currentIndex === studyData.length - 1;
+        
+        // Close all drawers when moving to a new section
+        document.querySelectorAll('.drawer').forEach(d => d.style.display = 'none');
     }
+
+    function toggleLayer(type) {
+        const el = document.getElementById('drawer-' + type);
+        el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function changeSection(direction) {
+        currentIndex += direction;
+        renderSection();
+        window.scrollTo(0,0);
+    }
+
+    renderSection(); // Initial Load
 </script>
 
 </body>
