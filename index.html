@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bhagavatam Bridge</title>
+    <style>
+        :root {
+            --bg: #fdfaf5;
+            --text: #2c3e50;
+            --primary: #8e44ad;
+            --sambandha: #3498db;
+            --abhideya: #e67e22;
+            --prayojana: #f1c40f;
+        }
+        body { font-family: 'Segoe UI', serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.6; }
+        .header { text-align: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        .canto-tag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #7f8c8d; }
+        
+        .verse-box { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .verse-text { font-style: italic; color: #555; margin-bottom: 15px; border-left: 3px solid var(--primary); padding-left: 15px; }
+        
+        .layer-btn { width: 100%; padding: 12px; margin: 5px 0; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-s { background: var(--sambandha); }
+        .btn-a { background: var(--abhideya); }
+        .btn-p { background: var(--prayojana); }
+
+        .drawer { display: none; background: #fff; border: 2px solid #eee; padding: 15px; border-radius: 10px; margin-top: 10px; animation: slideIn 0.3s; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .sit-with-this { background: #f4f0fa; padding: 20px; border-radius: 15px; border: 1px dashed var(--primary); margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span class="canto-tag">Canto 1 • Chapter 1</span>
+    <h2>The Opening Prayer</h2>
+</div>
+
+<div class="verse-box">
+    <div class="verse-text">"Obeisances unto the Supreme Truth, the cause of all causes..." (Text 1)</div>
+    <p>The Bhagavatam does not simply begin—it bows down first. Before writing a single word, Vyasadeva offers his respects to Krishna. He establishes that Krishna is the source of everything and the only one untouched by the illusion of this world.</p>
+</div>
+
+<!-- Interaction Buttons -->
+<button class="layer-btn btn-s" onclick="toggleLayer('s')">🔵 Sambandha (The Connection)</button>
+<div id="layer-s" class="drawer">
+    <strong>The Connection:</strong> Krishna is the Absolute Reality. While we are caught in the "mirage" of this world, He is the source of the light that makes the world visible.
+</div>
+
+<button class="layer-btn btn-a" onclick="toggleLayer('a')">🟠 Abhideya (The Process)</button>
+<div id="layer-a" class="drawer">
+    <strong>The Practice:</strong> Mental Bowing. Before you read, take a moment to set aside your ego and listen with a humble, open heart.
+</div>
+
+<button class="layer-btn btn-p" onclick="toggleLayer('p')">🟡 Prayojana (The Goal)</button>
+<div id="layer-p" class="drawer">
+    <strong>The Fruit:</strong> Clarity. By focusing on the Source, the confusion and "bewilderment" of daily material life begin to fade away.
+</div>
+
+<div class="sit-with-this">
+    <strong>🪷 Sit With This</strong>
+    <p>Does the idea of a "cause behind all causes" make your life feel more stable today? Try to journal your thought here...</p>
+    <textarea style="width:100%; height:80px; border-radius:8px; border:1px solid #ddd; padding:10px; box-sizing:border-box;"></textarea>
+</div>
+
+<script>
+    function toggleLayer(id) {
+        var el = document.getElementById('layer-' + id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+</script>
+
+</body>
+</html>
